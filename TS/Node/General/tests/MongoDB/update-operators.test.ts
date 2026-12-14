@@ -83,4 +83,18 @@ describe('mongo - update operators', () => {
       todos: ['call mom'],
     });
   });
+
+  it('should update object arrays based on property values', async () => {
+    await users.updateOne({ name: 'Bob' }, {
+      $set: { 'pets.$[elem].name': 'Snowball' },
+    }, {
+      arrayFilters: [{ 'elem.type': 'cat' }],
+    });
+
+    const result = await users.findOne({ name: 'Bob' });
+
+    expect(result).toMatchObject({
+      pets: [{ type: 'cat', name: 'Snowball' }],
+    });
+  });
 });
