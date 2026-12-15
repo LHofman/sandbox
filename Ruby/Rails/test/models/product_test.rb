@@ -2,7 +2,7 @@ require "test_helper"
 
 class ProductTest < ActiveSupport::TestCase
   include ActionMailer::TestHelper
-  
+
   test "sends email notifications when back in stock" do
     product = products(:tshirt)
 

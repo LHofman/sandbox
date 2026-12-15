@@ -17,7 +17,7 @@ Rails.application.routes.draw do
   root "products#index"
 
   resources :products do
-    resources :subscribers, only: [:create]
+    resources :subscribers, only: [ :create ]
   end
   # get "/products", to: "products#index"
   # post "/products", to: "products#create"
@@ -27,5 +27,5 @@ Rails.application.routes.draw do
   # patch "/products/:id", to: "products#update"
   # put "/products/:id", to: "products#update"
   # delete "/products/:id", to: "products#destroy"
-  resource :unsubscribe, only: [:show]
+  resource :unsubscribe, only: [ :show ]
 end
