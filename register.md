@@ -65,3 +65,8 @@
   - [Tests](/php/v7.4/tests/Kata/I18nPuzzles/Puzzle2Test.php)
 - [I18n Puzzle 3 in TypeScript](/TS/Node/General/src/Kata/I18nPuzzles/Puzzle3.ts)
   - [Tests](/TS/Node/General/tests/Kata/I18nPuzzles/Puzzle3.test.ts)
+
+### Coin Change Kata
+
+- [Coin Change Kata in TypeScript](/TS/Node/General/src/Kata/CoinChangeKata/CoinChangeKata.ts)
+  - [Tests](/TS/Node/General/tests/Kata/CoinChangeKata/CoinChangeKata.test.ts)
