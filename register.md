@@ -26,6 +26,7 @@
 
 - mysql2
   - [Transactions](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/)
+- [RxJS](/TS/Node/General/src/RxJS/)
 - [Sequelize](https://sequelize.org/)
   - [Model](/TS/Node/General/src/Sequelize/Basics/User.ts)
   - [Using the Model](/TS/Node/General/src/Sequelize/Basics/UserRepository.ts)
@@ -86,6 +87,10 @@
     - [Repeatable Read](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/IsolationLevels/RepeatableReadTransactionIsolationLevel.test.ts)
     - [Serializable](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/IsolationLevels/SerializableTransactionIsolationLevel.test.ts)
   - [Savepoints](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/TransactionSavepoint.ts)
+
+## Programming Paradigms
+
+- [Reactive Programming](/TS/Node/General/src/RxJS/) (TS - Node - RxJS)
 
 # By Book
 
