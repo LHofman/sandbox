@@ -24,6 +24,11 @@
 
 ### Node.js
 
+- mysql2
+  - [Transactions](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/)
+- [Sequelize](https://sequelize.org/)
+  - [Transactions](/TS/Node/General/src/Sequelize/Transactions/)
+
 #### GraphQL
 
 - [src](/TS/Node/GraphQL/src/)
@@ -31,6 +36,11 @@
 #### NestJS
 
 - [src](/TS/Node/NestJS/src/Basics/)
+  - TypeORM
+    - typeorm-transactional
+      - [initialize](/TS/Node/NestJS/src/main.ts)
+      - [add datasource](/TS/Node/NestJS/src/app.module.ts)
+      - [use decorator](/TS/Node/NestJS/src/Basics/Service/tasks.Service.ts)
 - [GraphQL](/TS/Node/NestJS/src/GraphQL/)
 
 ### React
@@ -47,6 +57,32 @@
 
 - [src](/TS/Node/General/src/DDD/Authorization/)
   - [tests](/TS/Node/General/tests/DDD/Authorization/)
+
+## Persistence Patterns
+
+- Database Transactions
+  - Demarcation
+    - [Programmatic Demarcation](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Demarcation/ProgrammaticDemarcation.ts)
+      - [Sequelize: Unmanaged Transaction](/TS/Node/General/src/Sequelize/Transactions/UnmanagedTransaction.ts)
+    - [Callback-scoped](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Demarcation/CallbackScopedTransaction.ts)
+      - [Sequelize: Managed Transaction](/TS/Node/General/src/Sequelize/Transactions/ManagedTransaction.ts)
+        - [Sequelize: Managed Transaction with CLS](/TS/Node/General/src/Sequelize/Transactions/ManagedTransactionWithCLS.ts)
+    - [Declarative Demarcation](/TS/Node/NestJS/src/Basics/Service/tasks.Service.ts) (NestJS)
+  - Scope
+    - [Request Transaction](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Scope/RequestTransaction.ts)
+    - [Late Transaction](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Scope/LateTransaction.ts)
+    - [Long Transaction](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Scope/LongTransaction.ts)
+  - Propagation
+    - [Explicit Transaction Passing](/TS/Node/General/src/Sequelize/Transactions/UnmanagedTransaction.ts) (Sequelize)
+    - [Ambient / Implicit Transaction](/TS/Node/General/src/Sequelize/Transactions/ManagedTransactionWithCLS.ts) (Sequelize, CLS)
+    - [Propagation Rules](/TS/Node/NestJS/src/Basics/Service/tasks.Service.ts) (NestJS)
+    - [Transaction Manager](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/jta/JtaTransactionManager.html) (Java, Spring - Direct Docs, no sandbox code)
+  - Isolation Levels
+    - [Read Uncommitted](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/IsolationLevels/ReadUncommittedTransactionIsolationLevel.test.ts)
+    - [Read Committed](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/IsolationLevels/ReadCommittedTransactionIsolationLevel.test.ts)
+    - [Repeatable Read](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/IsolationLevels/RepeatableReadTransactionIsolationLevel.test.ts)
+    - [Serializable](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/IsolationLevels/SerializableTransactionIsolationLevel.test.ts)
+  - [Savepoints](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/TransactionSavepoint.ts)
 
 # By Book
 

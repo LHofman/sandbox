@@ -1,0 +1,4 @@
+{
+  "markdown.updateLinksOnFileMove.enabled": "always",
+  "markdown.updateLinksOnFileMove.include": ["**/*"]
+}

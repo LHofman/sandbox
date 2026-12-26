@@ -1,4 +1,4 @@
-import change from '../../../src/Kata/CodeChangeKata/CoinChangeKata';
+import change from '../../../src/Kata/CoinChangeKata/CoinChangeKata';
 
 it('expects no change for 0', () => {
   const result = change(0);
