@@ -6,7 +6,8 @@
 
 ## MySQL
 
-- [tests](/TS/Node/General/tests/MySQL/)
+- [JSON Table](/TS/Node/General/src/MySQL/json-table.test.ts)
+- [Upsert](/TS/Node/General/src/MySQL/upsert.test.ts)
 
 ## PHP
 
