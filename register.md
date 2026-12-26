@@ -27,7 +27,10 @@
 - mysql2
   - [Transactions](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/)
 - [Sequelize](https://sequelize.org/)
-  - [Transactions](/TS/Node/General/src/Sequelize/Transactions/)
+  - [Model](/TS/Node/General/src/Sequelize/Basics/User.ts)
+  - [Using the Model](/TS/Node/General/src/Sequelize/Basics/UserRepository.ts)
+  - [Associations](/TS/Node/General/src/Sequelize/Associations)
+  - [Transactions](/TS/Node/General/src/Sequelize/Transaction)
 
 #### GraphQL
 
@@ -63,18 +66,18 @@
 - Database Transactions
   - Demarcation
     - [Programmatic Demarcation](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Demarcation/ProgrammaticDemarcation.ts)
-      - [Sequelize: Unmanaged Transaction](/TS/Node/General/src/Sequelize/Transactions/UnmanagedTransaction.ts)
+      - [Sequelize: Unmanaged Transaction](/TS/Node/General/src/Sequelize/Transaction/UnmanagedTransaction.ts)
     - [Callback-scoped](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Demarcation/CallbackScopedTransaction.ts)
-      - [Sequelize: Managed Transaction](/TS/Node/General/src/Sequelize/Transactions/ManagedTransaction.ts)
-        - [Sequelize: Managed Transaction with CLS](/TS/Node/General/src/Sequelize/Transactions/ManagedTransactionWithCLS.ts)
+      - [Sequelize: Managed Transaction](/TS/Node/General/src/Sequelize/Transaction/ManagedTransaction.ts)
+        - [Sequelize: Managed Transaction with CLS](/TS/Node/General/src/Sequelize/Transaction/ManagedTransactionWithCLS.ts)
     - [Declarative Demarcation](/TS/Node/NestJS/src/Basics/Service/tasks.Service.ts) (NestJS)
   - Scope
     - [Request Transaction](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Scope/RequestTransaction.ts)
     - [Late Transaction](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Scope/LateTransaction.ts)
     - [Long Transaction](/TS/Node/General/src/PersistencePatterns/DatabaseTransactions/Scope/LongTransaction.ts)
   - Propagation
-    - [Explicit Transaction Passing](/TS/Node/General/src/Sequelize/Transactions/UnmanagedTransaction.ts) (Sequelize)
-    - [Ambient / Implicit Transaction](/TS/Node/General/src/Sequelize/Transactions/ManagedTransactionWithCLS.ts) (Sequelize, CLS)
+    - [Explicit Transaction Passing](/TS/Node/General/src/Sequelize/Transaction/UnmanagedTransaction.ts) (Sequelize)
+    - [Ambient / Implicit Transaction](/TS/Node/General/src/Sequelize/Transaction/ManagedTransactionWithCLS.ts) (Sequelize, CLS)
     - [Propagation Rules](/TS/Node/NestJS/src/Basics/Service/tasks.Service.ts) (NestJS)
     - [Transaction Manager](https://docs.spring.io/spring-framework/docs/current/javadoc-api/org/springframework/transaction/jta/JtaTransactionManager.html) (Java, Spring - Direct Docs, no sandbox code)
   - Isolation Levels

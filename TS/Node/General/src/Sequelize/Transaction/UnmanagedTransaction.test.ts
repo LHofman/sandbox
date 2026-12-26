@@ -1,12 +1,8 @@
-import cls from 'cls-hooked';
 import { connectionOptions, createTestSchema } from '../../testing/Database/testSchema';
 import { Sequelize } from 'sequelize';
-import { User } from '../UserModel';
-import { UserAudit } from '../UserAuditModel';
-import { ManagedTransactionWithCLS } from './ManagedTransactionWithCLS';
-
-const namespace = cls.createNamespace('my-namespace');
-Sequelize.useCLS(namespace);
+import { User } from './UserModel';
+import { UserAudit } from './UserAuditModel';
+import { UnmanagedTransaction } from './UnmanagedTransaction';
 
 let testSchema: Awaited<ReturnType<typeof createTestSchema>>;
 let sequelize: Sequelize;
@@ -46,14 +42,14 @@ afterAll(async () => {
 });
 
 describe('Sequelize - Transaction', () => {
-  let managedTransactionWithCLS: ManagedTransactionWithCLS;
+  let unmanagedTransaction: UnmanagedTransaction;
 
   beforeAll(async () => {
-    managedTransactionWithCLS = new ManagedTransactionWithCLS(sequelize);
+    unmanagedTransaction = new UnmanagedTransaction(sequelize);
   });
 
   it('should update user name', async () => {
-    await managedTransactionWithCLS.updateUser(1, 'Charlie');
+    await unmanagedTransaction.updateUser(1, 'Charlie');
 
     expectUserToBe(1, 'Charlie');
   });
@@ -61,7 +57,7 @@ describe('Sequelize - Transaction', () => {
   it('should rollback changes on error', async () => {
     jest.spyOn(UserAudit, 'create').mockRejectedValueOnce(new Error('Simulated error'));
 
-    await managedTransactionWithCLS.updateUser(1, 'Charlie');
+    await unmanagedTransaction.updateUser(1, 'Charlie');
 
     expectUserToBe(1, 'Alice');
   });

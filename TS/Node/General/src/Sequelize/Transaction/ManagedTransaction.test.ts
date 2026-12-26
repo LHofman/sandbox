@@ -1,7 +1,7 @@
 import { connectionOptions, createTestSchema } from '../../testing/Database/testSchema';
 import { Sequelize } from 'sequelize';
-import { User } from '../UserModel';
-import { UserAudit } from '../UserAuditModel';
+import { User } from './UserModel';
+import { UserAudit } from './UserAuditModel';
 import { ManagedTransaction } from './ManagedTransaction';
 
 let testSchema: Awaited<ReturnType<typeof createTestSchema>>;

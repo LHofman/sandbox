@@ -1,6 +1,6 @@
 import type { Sequelize } from 'sequelize';
-import { User } from '../UserModel';
-import { UserAudit } from '../UserAuditModel';
+import { User } from './UserModel';
+import { UserAudit } from './UserAuditModel';
 
 export class ManagedTransaction {
   constructor(private sequelize: Sequelize) {}
